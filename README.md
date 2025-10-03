@@ -1,6 +1,6 @@
 # Artist Attribution Pipeline (Concerts/Ticketing → Multi‑Touch Attribution)
 
-A self-contained project that ingests (or scrapes) concert/ticketing and engagement events, stitches user touchpoints, attributes users to artists with scores, and surfaces conversion funnels (view → click → purchase → stream) via both a REST API (FastAPI) and a dashboard (Streamlit).
+This is self-contained project that ingests (or scrapes) concert/ticketing and engagement events from Ticketmaster API, stitches user touchpoints, attributes users to artists with scores, and surfaces conversion funnels (view → click → purchase → stream) via both a REST API (FastAPI) and a dashboard (Streamlit).
 
 ## Features
 - **Clean schema** for `artists`, `users`, `concerts`, `interactions` (SQLite by default).
@@ -17,11 +17,15 @@ A self-contained project that ingests (or scrapes) concert/ticketing and engagem
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 
-# 2) Install dependencies
+# 2a) Install dependencies
 pip install -r requirements.txt
 
-# 3) Generate sample data (optional) and run the pipeline
+# 2b) (Optional) Send a valid Ticketmaster API key to environment variables
+export TICKETMASTER_API_KEY=<your_api_key>
+
+# 3) Generate sample data (optional), fetch data from Ticketmaster (optional) and run the pipeline
 python src/sample_data/generate_sample.py
+python -m src.ingest.ingest_ticketmaster_cli
 python main.py  # builds DB, ingests data, computes attribution & metrics
 
 # 4a) Run API (FastAPI + Uvicorn)
