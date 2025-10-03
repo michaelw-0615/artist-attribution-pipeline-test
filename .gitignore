@@ -1,0 +1,9 @@
+.venv/
+attribution.db
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.idea/
+.vscode/
+data/processed/
